@@ -11,6 +11,7 @@
         nixos = { pkgs, ... }: {   
             users.users."alice" = {
                 description = "Alice Ingmarsson";
+                extraGroups = ["gamemode" "kvm"];
             };
 
             programs.steam.enable = true;
@@ -18,6 +19,7 @@
                 enable = true;
                 capSysNice = false;
             };
+            programs.gamemode.enable = true;
 
             environment.systemPackages = with pkgs; [
                 pciutils
@@ -35,11 +37,13 @@
             home.packages = with pkgs; [
                 kdePackages.kate
                 unrar
-                equibop
+                unstable.vesktop
                 bitwarden-desktop
                 nixd
                 tokei
                 typst
+                unstable.android-tools
+                unstable.android-studio
 
                 google-chrome
             ];

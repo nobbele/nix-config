@@ -63,7 +63,12 @@
     provides.alice = {
       includes = [ den.aspects.osu ];
 
-      homeManager = { pkgs, ... }: {
+      homeManager = { pkgs, ... }: let 
+        dotnetPackage = (with pkgs.dotnetCorePackages; combinePackages [
+          sdk_11_0
+          sdk_10_0
+        ]);
+      in {
         home.packages = with pkgs; [
           faugus-launcher
           (inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-lazer-bin.override {
@@ -72,12 +77,19 @@
 
           gimp
           libresprite
-          godot
+          godot-mono
+
+          icu.dev
+          dotnetPackage
 
           rustup
           gcc
           probe-rs-tools
         ];
+
+        home.sessionVariables = {
+          DOTNET_ROOT = "${dotnetPackage}/share/dotnet";
+        };
       };
     };
   };
